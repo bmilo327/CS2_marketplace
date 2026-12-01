@@ -96,10 +96,11 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Fejléc és mindig látható Navbar */
+/* Fejléc és mindig látható Navbar (drótváz elrendezés szerint) */
 header {
   margin: var(--space-md) var(--space-md) 0;
   padding: var(--space-sm) var(--space-md);
+  text-align: center;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -124,6 +125,7 @@ nav,
   padding: var(--space-xs) var(--space-sm);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-xs);
   flex-wrap: wrap;
   background: rgba(16, 20, 28, 0.94);
@@ -133,6 +135,11 @@ nav,
   box-shadow:
     6px 6px 16px var(--shadow-dark),
     -4px -4px 10px var(--shadow-light);
+}
+
+nav a:first-child,
+.navbar-brand {
+  margin-right: auto;
 }
 
 nav a,
@@ -208,7 +215,8 @@ h2 {
 }
 
 .ures-uzenet {
-  margin: var(--space-md) 0;
+  max-width: 640px;
+  margin: var(--space-md) auto;
   padding: var(--space-md);
   text-align: center;
   color: var(--text-secondary);
@@ -220,10 +228,9 @@ h2 {
     -5px -5px 12px var(--shadow-light);
 }
 
-/* Termékek, Kosár és Kedvencek: mindig 4 oszlop asztali nézetben */
+/* Termékek és Kedvencek: mindig 4 oszlop asztali nézetben */
 .termekek-lista,
-.kedvencek-lista,
-.kosar-lista {
+.kedvencek-lista {
   margin: var(--space-md) 0 0;
   padding: 0;
   display: grid;
@@ -232,8 +239,7 @@ h2 {
 }
 
 .termek,
-.kedvenc-elem,
-.kosar-elem {
+.kedvenc-elem {
   margin: 0;
   padding: var(--space-sm);
   background: var(--bg-elevated);
@@ -245,23 +251,24 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: center;
+  text-align: center;
   gap: var(--space-xs);
   transition: transform 0.14s ease;
 }
 
 .termek:hover,
-.kedvenc-elem:hover,
-.kosar-elem:hover {
+.kedvenc-elem:hover {
   transform: translateY(-2px);
 }
 
 .termek-kep,
-.kedvenc-elem-kep,
-.kosar-elem-kep {
+.kedvenc-elem-kep {
+  width: 100%;
   margin: 0;
   padding: var(--space-xs);
   aspect-ratio: 16 / 9;
-  max-height: 110px;
+  max-height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,24 +281,22 @@ h2 {
 }
 
 .termek-kep img,
-.kedvenc-elem-kep img,
-.kosar-elem-kep img {
+.kedvenc-elem-kep img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
 
 .termek-adatok,
-.kedvenc-elem-adatok,
-.kosar-elem-adatok {
+.kedvenc-elem-adatok {
+  width: 100%;
   margin: 0;
   padding: 0;
 }
 
 .termek-adatok h3,
-.kedvenc-elem-adatok h3,
-.kosar-elem-adatok h3 {
-  font-size: 0.92rem;
+.kedvenc-elem-adatok h3 {
+  font-size: 0.9rem;
   margin-bottom: 0.2rem;
   white-space: nowrap;
   overflow: hidden;
@@ -299,26 +304,24 @@ h2 {
 }
 
 .termek-adatok p,
-.kedvenc-elem-adatok p,
-.kosar-elem-adatok p {
+.kedvenc-elem-adatok p {
   margin: 0 0 0.15rem;
   color: var(--text-secondary);
   font-size: 0.78rem;
 }
 
 .termek-adatok p:last-child,
-.kedvenc-elem-adatok p:last-child,
-.kosar-elem-adatok p:last-child {
+.kedvenc-elem-adatok p:last-child {
   margin-top: 0.2rem;
   margin-bottom: 0;
   color: var(--accent);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .termek-gombok,
-.kedvenc-elem-muveletek,
-.kosar-elem-muveletek {
+.kedvenc-elem-muveletek {
+  width: 100%;
   margin: 0;
   padding-top: var(--space-xs);
   display: flex;
@@ -331,12 +334,17 @@ h2 {
   flex: 1;
 }
 
-.kosar-elem-muveletek {
-  justify-content: space-between;
+/* Kosár oldal: soros elrendezés a drótváz alapján */
+.kosar-lista {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
-.kosar-osszesito {
-  margin: var(--space-md) 0 0;
+.kosar-elem {
+  margin: 0;
   padding: var(--space-sm) var(--space-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -344,7 +352,102 @@ h2 {
   box-shadow:
     7px 7px 16px var(--shadow-dark),
     -5px -5px 12px var(--shadow-light);
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.kosar-elem-kep {
+  width: 76px;
+  height: 54px;
+  max-height: 54px;
+  margin: 0;
+  padding: 0.25rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-black);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 4px 4px 9px var(--shadow-dark),
+    inset -3px -3px 7px var(--shadow-light);
+}
+
+.kosar-elem-kep img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.kosar-elem-adatok {
+  flex: 1;
+  min-width: 220px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.kosar-elem-adatok h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.kosar-elem-adatok p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.kosar-elem-adatok p:last-child {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.kosar-elem-muveletek {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.kosar-elem-muveletek span {
+  min-width: 44px;
+  padding: var(--space-xs);
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg-black);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -2px -2px 5px var(--shadow-light);
+}
+
+.kosar-osszesito {
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow:
+    7px 7px 16px var(--shadow-dark),
+    -5px -5px 12px var(--shadow-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
   font-size: 1rem;
   font-weight: 700;
   color: var(--accent);
@@ -354,10 +457,10 @@ h2 {
   margin: 0;
 }
 
-/* Űrlap (UjTermek) és táblázat (Admin) */
+/* Űrlap (UjTermek) középre igazítva a drótváz szerint */
 form {
-  max-width: 540px;
-  margin: var(--space-md) 0 0;
+  max-width: 520px;
+  margin: var(--space-lg) auto 0;
   padding: var(--space-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -381,11 +484,12 @@ form > div {
 label {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 input,
 select {
+  width: 100%;
   margin: 0;
   padding: var(--space-xs) var(--space-sm);
   background: var(--bg-black);
@@ -395,7 +499,7 @@ select {
   box-shadow:
     inset 4px 4px 8px var(--shadow-dark),
     inset -3px -3px 6px var(--shadow-light);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 input:focus,
@@ -404,6 +508,13 @@ select:focus {
   border-color: rgba(229, 142, 38, 0.45);
 }
 
+form button[type="submit"] {
+  width: 100%;
+  margin-top: var(--space-xs);
+  padding: var(--space-sm);
+}
+
+/* Táblázat (Admin) */
 table {
   width: 100%;
   border-collapse: separate;
@@ -440,8 +551,7 @@ tr:last-child td {
 /* Reszponzív töréspontok */
 @media (max-width: 1100px) {
   .termekek-lista,
-  .kedvencek-lista,
-  .kosar-lista {
+  .kedvencek-lista {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -456,6 +566,11 @@ tr:last-child td {
     margin-right: var(--space-sm);
   }
 
+  nav a:first-child,
+  .navbar-brand {
+    margin-right: 0;
+  }
+
   main,
   .main-content {
     padding: 0 var(--space-sm);
@@ -463,10 +578,13 @@ tr:last-child td {
   }
 
   .termekek-lista,
-  .kedvencek-lista,
-  .kosar-lista {
+  .kedvencek-lista {
     grid-template-columns: 1fr;
     gap: var(--space-sm);
+  }
+
+  .kosar-elem {
+    align-items: flex-start;
   }
 
   table {

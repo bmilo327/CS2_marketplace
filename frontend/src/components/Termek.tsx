@@ -20,7 +20,7 @@ export default function Termek({ termek }: TermekProps) {
         <p>{termek.category}</p>
         <p>{termek.rarity}</p>
         {termek.exterior && <p>Külső: {termek.exterior}</p>}
-        <p>{termek.price} Ft</p>
+        <p>${termek.price}</p>
       </div>
       <div className="termek-gombok">
         <button type="button" onClick={() => kosarbaTeszem(termek)}>

@@ -26,7 +26,7 @@ export default function Cart() {
                                 <p>{elem.termek.category}</p>
                                 <p>{elem.termek.rarity}</p>
                                 {elem.termek.exterior && <p>Külső: {elem.termek.exterior}</p>}
-                                <p>{elem.termek.price} Ft</p>
+                                <p>${elem.termek.price}</p>
                             </div>
                             <div className="kosar-elem-muveletek">
                                 <button type="button" onClick={() => mennyisegCsokkent(elem.termek.id)}>
@@ -44,7 +44,7 @@ export default function Cart() {
                     ))}
 
                     <div className="kosar-osszesito">
-                        <p>Végösszeg: {vegosszeg} Ft</p>
+                        <p>Végösszeg: ${vegosszeg.toFixed(2)}</p>
                     </div>
                 </div>
             )}

@@ -21,7 +21,7 @@ export default function Favorites() {
                                 <p>{termek.category}</p>
                                 <p>{termek.rarity}</p>
                                 {termek.exterior && <p>Külső: {termek.exterior}</p>}
-                                <p>{termek.price} Ft</p>
+                                <p>${termek.price}</p>
                             </div>
                             <div className="kedvenc-elem-muveletek">
                                 <button type="button" onClick={() => kosarbaTeszem(termek)}>

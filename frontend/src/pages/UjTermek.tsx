@@ -144,7 +144,7 @@ export default function UjTermek() {
         </div>
 
         <div>
-          <label htmlFor="price">Ár:</label>
+          <label htmlFor="price">Ár ($):</label>
           <input
             id="price"
             type="number"
